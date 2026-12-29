@@ -5,6 +5,7 @@ dataset_raw/
 dataset_processed/
 dataset_final/
 dataset_split/
+_backup_old_run/
 
 # =========================
 # TRAINED MODELS

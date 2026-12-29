@@ -1,8 +1,9 @@
 import os
 import cv2
 
-HELMET = "./dataset_final/helmet"
-NO_HELMET = "./dataset_final/no_helmet"
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+HELMET = os.path.join(BASE_DIR, "dataset_split", "train", "helmet")
+NO_HELMET = os.path.join(BASE_DIR, "dataset_split", "train", "no_helmet")
 
 def check_folder(path):
     corrupted = 0

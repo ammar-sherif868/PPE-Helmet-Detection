@@ -1,3 +1,4 @@
+import os
 import tensorflow as tf
 from tensorflow.keras.applications import MobileNetV2
 from tensorflow.keras.layers import Dense, Dropout, GlobalAveragePooling2D
@@ -6,12 +7,15 @@ from tensorflow.keras.preprocessing.image import ImageDataGenerator
 from tensorflow.keras.callbacks import EarlyStopping, ModelCheckpoint, ReduceLROnPlateau
 
 
-IMG_SIZE = (160, 160)
+IMG_SIZE = (224,224)
 BATCH_SIZE = 32
 
-train_dir = "./dataset_split/train"
-val_dir = "./dataset_split/val"
-test_dir = "./dataset_split/test"
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+train_dir = os.path.join(BASE_DIR, "dataset_split", "train")
+val_dir = os.path.join(BASE_DIR, "dataset_split", "val")
+test_dir = os.path.join(BASE_DIR, "dataset_split", "test")
+saved_models_dir = os.path.join(BASE_DIR, "saved_models")
+os.makedirs(saved_models_dir, exist_ok=True)
 
 # -------------------------
 # Data Generators
@@ -83,9 +87,7 @@ model.compile(
 
 model.summary()
 
-# -------------------------
-# TRAIN (FIXED)
-# -------------------------
+# TRAIN
 
 callbacks = [
     EarlyStopping(
@@ -102,7 +104,7 @@ callbacks = [
     ),
 
     ModelCheckpoint(
-        "best_mobilenet.keras",
+        os.path.join(saved_models_dir, "best_mobilenet.keras"),
         monitor='val_accuracy',
         save_best_only=True
     )
@@ -112,6 +114,6 @@ callbacks = [
 history = model.fit(
     train_gen,
     validation_data=val_gen,
-    epochs=10,
+    epochs=5,
     callbacks=callbacks
 )

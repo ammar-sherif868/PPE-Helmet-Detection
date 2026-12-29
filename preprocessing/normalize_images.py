@@ -1,9 +1,10 @@
 import os
 import cv2
 
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INPUT_DIRS = [
-    "./dataset_processed/helmet",
-    "./dataset_processed/no_helmet"
+    os.path.join(BASE_DIR, "dataset_processed", "helmet"),
+    os.path.join(BASE_DIR, "dataset_processed", "no_helmet"),
 ]
 
 OUTPUT_SIZE = (224, 224)

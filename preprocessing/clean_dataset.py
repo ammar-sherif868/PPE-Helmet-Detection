@@ -1,8 +1,9 @@
 import os
 import cv2
 
-IMAGE_PATH = "./dataset_raw/images"
-ANNOTATION_PATH = "./dataset_raw/annotations"
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+IMAGE_PATH = os.path.join(BASE_DIR, "dataset_raw", "images")
+ANNOTATION_PATH = os.path.join(BASE_DIR, "dataset_raw", "annotations")
 
 images = os.listdir(IMAGE_PATH)
 annotations = os.listdir(ANNOTATION_PATH)

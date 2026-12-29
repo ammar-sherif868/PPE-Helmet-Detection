@@ -20,21 +20,24 @@ print("TensorFlow Version:", tf.__version__)
 # CONFIG
 # =========================
 
-IMG_SIZE = (160, 160)
+IMG_SIZE = (224, 224)
 
-BATCH_SIZE = 32
+BATCH_SIZE = 64
 
-EPOCHS = 10
+EPOCHS = 5
 
 # =========================
 # DATASET PATHS
 # =========================
 
-train_dir = "../dataset_split/train"
+import os
 
-val_dir = "../dataset_split/val"
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+train_dir = os.path.join(BASE_DIR, "dataset_split", "train")
 
-test_dir = "../dataset_split/test"
+val_dir = os.path.join(BASE_DIR, "dataset_split", "val")
+
+test_dir = os.path.join(BASE_DIR, "dataset_split", "test")
 
 # =========================
 # DATA GENERATORS
@@ -156,10 +159,19 @@ model.compile(
 # TRAIN MODEL
 # =========================
 
+callbacks = [
+    tf.keras.callbacks.EarlyStopping(
+        monitor='val_loss',
+        patience=2,
+        restore_best_weights=True
+    )
+]
+
 history = model.fit(
     train_generator,
     validation_data=val_generator,
-    epochs=EPOCHS
+    epochs=EPOCHS,
+    callbacks=callbacks
 )
 
 
@@ -168,6 +180,8 @@ history = model.fit(
 # SAVE MODEL
 # =========================
 
-model.save("../saved_models/cnn_scratch.keras")
+saved_models_dir = os.path.join(BASE_DIR, "saved_models")
+os.makedirs(saved_models_dir, exist_ok=True)
+model.save(os.path.join(saved_models_dir, "cnn_scratch.keras"))
 
 print("\nCNN model saved successfully.")

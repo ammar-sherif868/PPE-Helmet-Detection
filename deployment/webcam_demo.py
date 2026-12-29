@@ -1,23 +1,21 @@
+import os
 import cv2
 import numpy as np
 import tensorflow as tf
 
-# =========================
 # LOAD MODEL
-# =========================
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 model = tf.keras.models.load_model(
-    r"E:\Desktop\PPE_Project\saved_models\best_mobilenet.keras"
+    os.path.join(BASE_DIR, "saved_models", "best_mobilenet.keras")
 )
 
-# =========================
 # CLASS NAMES
-# =========================
 classes = ["helmet", "no_helmet"]
 
-# =========================
 # START WEBCAM
-# =========================
 cap = cv2.VideoCapture(0)
+if not cap.isOpened():
+    raise RuntimeError("Could not open webcam (camera index 0).")
 
 IMG_SIZE = 224
 cv2.namedWindow("PPE Detection")
@@ -28,8 +26,9 @@ while True:
     if not ret:
         break
 
-    # Resize for model
-    img = cv2.resize(frame, (IMG_SIZE, IMG_SIZE))
+    # Convert BGR (OpenCV) to RGB (Keras/MobileNetV2) and resize for model
+    rgb_frame = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
+    img = cv2.resize(rgb_frame, (IMG_SIZE, IMG_SIZE))
 
     img = img / 255.0
 

@@ -2,7 +2,8 @@ import os
 import xml.etree.ElementTree as ET
 
 # Dataset annotation path
-ANNOTATIONS_PATH = "./dataset_raw/annotations"
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ANNOTATIONS_PATH = os.path.join(BASE_DIR, "dataset_raw", "annotations")
 
 
 def parse_xml(xml_path):
