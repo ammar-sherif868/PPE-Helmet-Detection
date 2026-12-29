@@ -200,5 +200,3 @@ Example metrics achieved:
 # Authors
 
 Ammar Sherif
-Rahma ahmed
-sondos sabri
